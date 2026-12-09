@@ -7,8 +7,6 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   updateProfile,
-  onAuthStateChanged,
-  signOut,
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
 const firebaseConfig = {
@@ -29,11 +27,9 @@ const submit = document.querySelector('.submit-auth');
 const nameField = document.querySelector('.name-field');
 const password = document.querySelector('input[name="password"]');
 const message = document.querySelector('.form-message');
-const loginButton = document.querySelector('.nav-login');
 const googleButton = document.querySelector('.social-button');
 let mode = 'login';
 let auth = null;
-let currentUser = null;
 
 const hasFirebaseConfig = ['apiKey', 'authDomain', 'projectId', 'appId']
   .every(key => typeof firebaseConfig[key] === 'string' && firebaseConfig[key].trim());
@@ -94,16 +90,6 @@ function requireFirebase() {
   }
   try {
     auth = getAuth(initializeApp(firebaseConfig));
-    onAuthStateChanged(auth, user => {
-      currentUser = user;
-      if (user) {
-        loginButton.textContent = `Log out · ${user.displayName || user.email}`;
-        loginButton.setAttribute('aria-label', `Log out ${user.displayName || user.email}`);
-      } else {
-        loginButton.innerHTML = 'Log in <span>↗</span>';
-        loginButton.setAttribute('aria-label', 'Log in');
-      }
-    });
     return true;
   } catch (error) {
     message.textContent = 'Firebase setup could not be loaded. Check the config in main.js.';
@@ -189,19 +175,6 @@ googleButton.addEventListener('click', async () => {
   }
 });
 
-loginButton.addEventListener('click', async () => {
-  if (currentUser && auth) {
-    try {
-      await signOut(auth);
-    } catch {
-      openAuth('login');
-      message.textContent = 'Could not sign out. Please try again.';
-    }
-    return;
-  }
-  openAuth('login');
-});
-
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav-links');
 menuButton.addEventListener('click', () => {
@@ -214,24 +187,34 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', 'false');
 }));
 
-// Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+const missionDialog = document.querySelector('.mission-dialog');
+const missionTitle = document.querySelector('#mission-dialog-title');
+const missionMeta = document.querySelector('.mission-dialog-meta');
+const missionDescription = document.querySelector('#mission-dialog-description');
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyB_2n8HoOBJHliJ9Q4LvY1jl78F72mWb3M",
-    authDomain: "final-exam-noel-chan.firebaseapp.com",
-    projectId: "final-exam-noel-chan",
-    storageBucket: "final-exam-noel-chan.firebasestorage.app",
-    messagingSenderId: "11518694577",
-    appId: "1:11518694577:web:a05de3dd0845cda052be90",
-    measurementId: "G-WMHBNM598J"
-  };
+function openMissionDialog(card) {
+  missionTitle.textContent = card.querySelector('h3').textContent;
+  missionMeta.textContent = `${card.querySelector('.mission-info p').textContent} · ${card.querySelector('.mission-tag').textContent.trim()}`;
+  missionDescription.textContent = card.dataset.description;
+  missionDialog.showModal();
+}
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+document.querySelectorAll('.mission-card').forEach(card => {
+  card.addEventListener('click', event => {
+    if (!event.target.closest('a, button')) openMissionDialog(card);
+  });
+  card.addEventListener('keydown', event => {
+    if (event.target !== card || !['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    openMissionDialog(card);
+  });
+});
+
+document.querySelector('.mission-dialog-close').addEventListener('click', () => missionDialog.close());
+missionDialog.querySelector('.mission-dialog-join').addEventListener('click', () => {
+  missionDialog.close();
+  openAuth('signup');
+});
+missionDialog.addEventListener('click', event => {
+  if (event.target === missionDialog) missionDialog.close();
+});
