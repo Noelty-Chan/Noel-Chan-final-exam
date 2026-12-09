@@ -145,10 +145,10 @@ form.addEventListener('submit', async event => {
       const credential = await createUserWithEmailAndPassword(auth, email, pass);
       const displayName = String(data.get('name')).trim();
       if (displayName) await updateProfile(credential.user, { displayName });
-      showSuccess('Account created. Welcome to ASTRA!');
+      showSuccess('Account created. Welcome to Noel!');
     } else {
       await signInWithEmailAndPassword(auth, email, pass);
-      showSuccess('You’re signed in. Welcome back to ASTRA!');
+      showSuccess('You’re signed in. Welcome back to Noel!');
     }
     form.reset();
   } catch (error) {
@@ -181,7 +181,7 @@ googleButton.addEventListener('click', async () => {
   message.textContent = 'Opening Google sign in…';
   try {
     await signInWithPopup(auth, new GoogleAuthProvider());
-    showSuccess('You’re signed in with Google. Welcome to ASTRA!');
+    showSuccess('You’re signed in with Google. Welcome to Noel!');
   } catch (error) {
     message.textContent = firebaseError(error);
   } finally {
