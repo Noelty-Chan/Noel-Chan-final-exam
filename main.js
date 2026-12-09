@@ -122,7 +122,7 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   if (!form.reportValidity() || !requireFirebase()) return;
   submit.disabled = true;
-  message.textContent = 'Connecting to mission control…';
+  message.textContent = 'Connecting to Firebase…';
   const data = new FormData(form);
   const email = String(data.get('email')).trim();
   const pass = String(data.get('password'));
@@ -195,35 +195,35 @@ document.addEventListener('keydown', event => {
   menuButton.setAttribute('aria-label', 'Open navigation');
 });
 
-const missionDialog = document.querySelector('.mission-dialog');
-const missionTitle = document.querySelector('#project-dialog-title');
-const missionMeta = document.querySelector('.mission-dialog-meta');
-const missionDescription = document.querySelector('#project-dialog-description');
+const projectDialog = document.querySelector('.project-dialog');
+const projectTitle = document.querySelector('#project-dialog-title');
+const projectMeta = document.querySelector('.project-dialog-meta');
+const projectDescription = document.querySelector('#project-dialog-description');
 
-function openMissionDialog(card) {
-  missionTitle.textContent = card.querySelector('h3').textContent;
-  missionMeta.textContent = `${card.querySelector('.mission-info p').textContent} · ${card.querySelector('.mission-tag').textContent.trim()}`;
-  missionDescription.textContent = card.dataset.description;
-  missionDialog.showModal();
+function openProjectDialog(card) {
+  projectTitle.textContent = card.querySelector('h3').textContent;
+  projectMeta.textContent = `${card.querySelector('.project-info p').textContent} · ${card.querySelector('.project-tag').textContent.trim()}`;
+  projectDescription.textContent = card.dataset.description;
+  projectDialog.showModal();
 }
 
-document.querySelectorAll('.mission-card').forEach(card => {
+document.querySelectorAll('.project-card').forEach(card => {
   card.addEventListener('click', event => {
-    if (!event.target.closest('a, button')) openMissionDialog(card);
+    if (!event.target.closest('a, button')) openProjectDialog(card);
   });
   card.addEventListener('keydown', event => {
     if (event.target !== card || !['Enter', ' '].includes(event.key)) return;
     event.preventDefault();
-    openMissionDialog(card);
+    openProjectDialog(card);
   });
 });
 
 document.querySelectorAll('[data-project-details]').forEach(link => link.addEventListener('click', event => {
   event.preventDefault();
-  openMissionDialog(link.closest('.mission-card'));
+  openProjectDialog(link.closest('.project-card'));
 }));
 
-document.querySelector('.mission-dialog-close').addEventListener('click', () => missionDialog.close());
-missionDialog.addEventListener('click', event => {
-  if (event.target === missionDialog) missionDialog.close();
+document.querySelector('.project-dialog-close').addEventListener('click', () => projectDialog.close());
+projectDialog.addEventListener('click', event => {
+  if (event.target === projectDialog) projectDialog.close();
 });
