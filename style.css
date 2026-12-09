@@ -166,3 +166,11 @@ footer .brand-logo{width:92px;height:28px}
 .cta-link:hover,.cta-link:focus-visible{color:#F0EFE8;border-color:#F0EFE8;outline:none}
 .cta-link span{font-size:15px;line-height:1}
 .art-caption,.caption-icon,.project-card,.community,.close-auth,.auth-panel input,.submit-auth,.social-button,.menu-toggle,.nav-links,.project-dialog,.project-dialog-close{border-radius:0}
+.cursor-sparkle{position:fixed;z-index:50;width:var(--sparkle-size);height:var(--sparkle-size);color:var(--sparkle-color,#D1EF8B);pointer-events:none;transform:translate(-50%,-50%);animation:cursor-sparkle var(--sparkle-duration,650ms) ease-out forwards;filter:drop-shadow(0 0 4px currentColor)}
+.cursor-sparkle:before,.cursor-sparkle:after{content:"";position:absolute;inset:0;background:currentColor}
+.cursor-sparkle:before{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.cursor-sparkle:after{inset:38%;border-radius:50%;box-shadow:0 0 5px 2px currentColor}
+@keyframes cursor-sparkle{0%{opacity:0;scale:.35;rotate:0deg}18%{opacity:.95;scale:1}100%{opacity:0;scale:.12;translate:5px 12px;rotate:55deg}}
+@media(prefers-reduced-motion:reduce){.cursor-sparkle{display:none}}
+@media(max-width:700px){.project-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,290px)}.project-grid>.project-card{grid-column:1}}
+.section-heading{padding:22px 0 0;border-top:1px solid rgba(209,239,139,.1);border-bottom:0}

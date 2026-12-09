@@ -227,3 +227,28 @@ document.querySelector('.project-dialog-close').addEventListener('click', () => 
 projectDialog.addEventListener('click', event => {
   if (event.target === projectDialog) projectDialog.close();
 });
+
+const canShowCursorTrail = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastSparkleTime = 0;
+
+if (canShowCursorTrail) {
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+
+    const now = performance.now();
+    if (now - lastSparkleTime < 26) return;
+    lastSparkleTime = now;
+
+    const sparkle = document.createElement('span');
+    sparkle.className = 'cursor-sparkle';
+    sparkle.setAttribute('aria-hidden', 'true');
+    sparkle.style.left = `${event.clientX + (Math.random() - 0.5) * 8}px`;
+    sparkle.style.top = `${event.clientY + (Math.random() - 0.5) * 8}px`;
+    sparkle.style.setProperty('--sparkle-size', `${3 + Math.random() * 4}px`);
+    sparkle.style.setProperty('--sparkle-duration', `${480 + Math.random() * 360}ms`);
+    sparkle.style.setProperty('--sparkle-color', Math.random() > 0.55 ? '#F0EFE8' : '#D1EF8B');
+    document.body.append(sparkle);
+    sparkle.addEventListener('animationend', () => sparkle.remove(), { once: true });
+  }, { passive: true });
+}
