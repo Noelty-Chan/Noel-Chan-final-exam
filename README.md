@@ -15,8 +15,12 @@ Then open `http://localhost:8000`. The page uses Google Fonts and the Firebase J
 ## Features
 
 - Responsive layout tuned for desktop (1920px), tablet (1019px), and mobile (500px), with navigation and project-grid adjustments at smaller breakpoints.
+- The mobile projects grid displays three rows in a single column.
+- Eyebrow labels and the projects heading’s “View all projects” link have been removed; its title now sits below the olive divider.
 - Full-width Orion Nebula hero photograph with a dark gradient rising from the bottom.
 - Project cards with Mars, Saturn, and Moon photography; project details overlay the imagery, and each “Explore the story ↗” link sits in a full-width strip below its image with a lime bottom border. Clicking a card or link opens a centered details dialog without requiring authentication. The dialog supports keyboard opening, Escape, backdrop click, and a close button.
+- Small star-shaped glints trail the mouse cursor on devices with a fine pointer; the effect is disabled when reduced motion is preferred and on touch devices.
+- Interface cards, panels, dialogs, inputs, and controls use square corners.
 - Firebase Authentication UI for email/password account creation and login, Google popup sign-in, and password reset. The header login button and page CTA buttons were removed; signup is available through text links, and the **Log in** tab is in the auth panel.
 - Footer with the Noel logo, Instagram/YouTube/LinkedIn icons in warm off-white (`#F0EFE8`), copyright, and “Stay curious. Look Up.” Desktop uses separate centered rows; mobile groups the logo and right-aligned social icons on the first row, with copyright and motto on the second.
 - Lime-underlined “Let’s Connect ↗” call to action that matches the project-link styling.
@@ -96,4 +100,10 @@ The following user prompts guided the site’s creation and revisions. Minor whi
 39. “Replace ‘Find your people’ with ‘Let's Connect’ & match the `cta-link` styling to the project arrow styling.”
 40. “Update footer styling in mobile version so that it's two rows & social media icons are moved to the top row and aligned right similar to header navigation.”
 41. “Update styling so that social media icons colour are `#F0EFE8`.”
+42. “Update styling to remove rounded corners.”
+43. “Create starry glitter trailing effect behind the cursor as the user move it across the site.”
+44. “Update mobile version grid so that there are 3 rows and 1 column.”
+45. “Remove `eyebrow`.”
+46. “Remove text link in section heading ‘Go where curiosity takes you.’”
+47. “Move section heading to underneath the divider.”
 
