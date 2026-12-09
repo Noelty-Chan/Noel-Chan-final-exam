@@ -36,13 +36,12 @@ Then open `http://localhost:8000`. The page uses Google Fonts and the Firebase J
 
 ## Firebase setup and known issues
 
-The Firebase Web app configuration is in `main.js`. It identifies the project as `final-exam-noel-chan`, although the initial prompt named `noel-chan-final-exam`. The supplied Web app config was used; confirm this is the intended Firebase project before deploying.
+The Firebase Web app configuration is in `main.js`. The Firebase project ID is `final-exam-noel-chan` (display name `noel-chan-final-exam`). Firebase Hosting serves the site at <https://final-exam-noel-chan.web.app>.
 
-Enable **Email/Password** and **Google** providers in Firebase Authentication, and add the local or hosted domain to Firebase Authentication’s authorized domains. Those console settings could not be verified from this workspace. Firebase Hosting deployment configuration is also not present yet (`firebase.json` and `.firebaserc` are absent), despite “Add Firebase Hosting” appearing in one requested commit message.
+Hosting is configured in `firebase.json` and `.firebaserc`. GitHub Actions workflows in `.github/workflows/` publish preview deployments for pull requests and deploy to the live Hosting channel when changes are merged into `main`. The repository secret `FIREBASE_SERVICE_ACCOUNT_FINAL_EXAM_NOEL_CHAN` authorizes deployments. Email/Password and Google providers and authorized domains must be configured in Firebase Authentication for those sign-in methods to work.
 
 Other issues encountered during development:
 
-- The installed Firebase CLI (15.35.0) requires Node.js 20 or later, while the available Node.js version is 16.5.0. The CLI could not inspect the Firebase project settings.
 - An extra Firebase initialization snippet in `main.js` redeclared existing module constants and prevented the module from loading. It was removed while implementing project dialogs.
 - GitHub rejected pushes containing the local private commit email (GH007). The unpublished commits were amended to use the account’s GitHub noreply email.
 - A push initially failed because the sandbox could not resolve `github.com`; retrying with network permission succeeded.
@@ -106,4 +105,5 @@ The following user prompts guided the site’s creation and revisions. Minor whi
 45. “Remove `eyebrow`.”
 46. “Remove text link in section heading ‘Go where curiosity takes you.’”
 47. “Move section heading to underneath the divider.”
+48. “Remove ‘ — Your next horizon’ from site title & update README along with the Firebase Deployment to reflect the latest change.”
 
