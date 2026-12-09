@@ -180,17 +180,25 @@ const nav = document.querySelector('.nav-links');
 menuButton.addEventListener('click', () => {
   const expanded = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!expanded));
+  menuButton.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
   nav.classList.toggle('open', !expanded);
 });
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   nav.classList.remove('open');
   menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Open navigation');
 }));
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !nav.classList.contains('open')) return;
+  nav.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Open navigation');
+});
 
 const missionDialog = document.querySelector('.mission-dialog');
-const missionTitle = document.querySelector('#mission-dialog-title');
+const missionTitle = document.querySelector('#project-dialog-title');
 const missionMeta = document.querySelector('.mission-dialog-meta');
-const missionDescription = document.querySelector('#mission-dialog-description');
+const missionDescription = document.querySelector('#project-dialog-description');
 
 function openMissionDialog(card) {
   missionTitle.textContent = card.querySelector('h3').textContent;
@@ -210,11 +218,12 @@ document.querySelectorAll('.mission-card').forEach(card => {
   });
 });
 
+document.querySelectorAll('[data-project-details]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  openMissionDialog(link.closest('.mission-card'));
+}));
+
 document.querySelector('.mission-dialog-close').addEventListener('click', () => missionDialog.close());
-missionDialog.querySelector('.mission-dialog-join').addEventListener('click', () => {
-  missionDialog.close();
-  openAuth('signup');
-});
 missionDialog.addEventListener('click', event => {
   if (event.target === missionDialog) missionDialog.close();
 });
