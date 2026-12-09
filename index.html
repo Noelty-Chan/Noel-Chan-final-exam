@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080b19" />
+  <title>ASTRA — Your next horizon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cosmos" aria-hidden="true"><div class="stars stars-one"></div><div class="stars stars-two"></div><div class="stars stars-three"></div><div class="planet planet-main"></div><div class="planet planet-small"></div></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Astra home"><span class="brand-mark">✳</span> ASTRA</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#missions">Missions</a><a href="#discover">Discover</a><a href="#community">Community</a>
+    </nav>
+    <button class="button button-outline nav-login" data-auth="login">Log in <span>↗</span></button>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR UNIVERSE IS WAITING</div>
+        <h1 id="hero-title">Find your<br><span>next horizon.</span></h1>
+        <p class="hero-lede">A new perspective is just a launch away. Explore the cosmos, follow the missions, and find your place among the stars.</p>
+        <div class="hero-actions"><button class="button button-primary" data-auth="signup">Start your journey <span>→</span></button><a class="text-link" href="#missions"><span class="play">▶</span> Explore missions</a></div>
+        <div class="hero-proof"><div class="avatar-stack"><span>J</span><span>M</span><span>A</span><span>+</span></div><div><strong>12,400+</strong><small> explorers on board</small></div><div class="proof-divider"></div><div class="rating">★★★★★ <small>4.9 / 5</small></div></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a spacecraft orbiting a planet">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="glow"></div>
+        <div class="planet-art"><div class="planet-shadow"></div><div class="planet-ring"></div><div class="planet-glint"></div></div>
+        <div class="moon"></div><div class="ship"><div class="ship-core"></div><div class="ship-wing"></div><div class="ship-trail"></div></div>
+        <div class="coordinate coord-one">04° 32′ N<br>18° 09′ E</div><div class="coordinate coord-two">SECTOR 07<br>ORBITAL PATH</div>
+        <div class="art-caption"><span class="caption-icon">✦</span><span><b>Kepler-186f</b><small>First light · 492 light-years away</small></span><span class="caption-arrow">↗</span></div>
+      </div>
+      <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+      <div class="hero-index">01 <span>/</span> 03</div>
+    </section>
+
+    <section class="stats" id="discover"><div><strong>8</strong><span>active missions</span></div><div><strong>124<span class="unit">+</span></strong><span>worlds mapped</span></div><div><strong>4.9<span class="unit">★</span></strong><span>community rating</span></div><div class="stats-note"><span class="live-dot"></span> THE UNIVERSE IS ALWAYS OPEN</div></section>
+
+    <section class="missions section-wrap" id="missions">
+      <div class="section-heading"><div><div class="eyebrow">THE FRONTIER, CLOSER</div><h2>Go where curiosity takes you.</h2></div><a class="text-link" href="#community">View all missions <span>↗</span></a></div>
+      <div class="mission-grid">
+        <article class="mission-card card-mars"><div class="card-top"><span class="mission-tag"><i></i> IN PROGRESS</span><span class="card-number">01</span></div><div class="mini-planet mars"></div><div class="mission-info"><p>DEEP SPACE · 2031</p><h3>Red Frontier</h3><span>Chart a new path to Mars.</span><a href="#auth" data-auth="signup" aria-label="Join Red Frontier mission">↗</a></div></article>
+        <article class="mission-card card-titan"><div class="card-top"><span class="mission-tag tag-soon"><i></i> LAUNCHING SOON</span><span class="card-number">02</span></div><div class="mini-planet titan"></div><div class="mission-info"><p>OUTER SYSTEM · 2034</p><h3>Beyond the Rings</h3><span>Discover the moons of Saturn.</span><a href="#auth" data-auth="signup" aria-label="Join Beyond the Rings mission">↗</a></div></article>
+        <article class="mission-card card-lunar"><div class="card-top"><span class="mission-tag tag-open"><i></i> OPEN TO ALL</span><span class="card-number">03</span></div><div class="mini-planet lunar"></div><div class="mission-info"><p>LOW EARTH ORBIT · 2028</p><h3>Moonbound</h3><span>Take your first step out there.</span><a href="#auth" data-auth="signup" aria-label="Join Moonbound mission">↗</a></div></article>
+      </div>
+    </section>
+
+    <section class="community" id="community"><div class="community-orb"></div><div class="community-content"><div class="eyebrow">A MILLION STORIES. ONE SKY.</div><h2>The universe is better<br>when we explore <em>together.</em></h2><p>Meet the curious minds turning impossible distances into shared adventures.</p><button class="button button-primary" data-auth="signup">Find your people <span>→</span></button></div><div class="community-stat"><strong>12.4k</strong><span>curious minds<br>and counting</span><div class="community-dots">✦　✧　✦</div></div></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">✳</span> ASTRA</a><span>Made for the ones who look up.</span><div><a href="#missions">Missions</a><a href="#community">Community</a><a href="#home">Back to top ↑</a></div><small>© 2025 ASTRA EXPLORATION</small></footer>
+
+  <div class="auth-overlay" id="auth" aria-hidden="true">
+    <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="close-auth" aria-label="Close sign in">×</button>
+      <a class="brand auth-brand" href="#home"><span class="brand-mark">✳</span> ASTRA</a>
+      <div class="auth-eyebrow"><span class="live-dot"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+      <h2 id="auth-title">Welcome <span>aboard.</span></h2><p class="auth-intro">Your universe is waiting. Sign in to continue your journey.</p>
+      <div class="auth-tabs"><button class="auth-tab active" data-mode="login">Log in</button><button class="auth-tab" data-mode="signup">Create account</button></div>
+      <form id="auth-form">
+        <label class="name-field hidden">Your name<input name="name" type="text" placeholder="Alex Morgan" autocomplete="name"></label>
+        <label>Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+        <label>Password<div class="password-wrap"><input name="password" type="password" placeholder="At least 8 characters" autocomplete="current-password" minlength="8" required><button type="button" class="show-password">Show</button></div></label>
+        <a class="forgot" href="#auth">Forgot password?</a>
+        <button type="submit" class="button button-primary submit-auth">Log in <span>→</span></button>
+        <p class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <div class="auth-separator"><span></span> OR CONTINUE WITH <span></span></div>
+      <button class="social-button" type="button"><span class="google-mark">G</span> Continue with Google</button>
+      <p class="auth-terms">By continuing, you agree to our <a href="#auth">Terms</a> and <a href="#auth">Privacy Policy</a>.</p>
+      <div class="auth-visual"><span>✦</span><small>Somewhere, something incredible<br>is waiting to be known.</small></div>
+    </section>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

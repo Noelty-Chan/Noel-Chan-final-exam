@@ -1,0 +1,237 @@
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  GoogleAuthProvider,
+  signInWithPopup,
+  updateProfile,
+  onAuthStateChanged,
+  signOut,
+} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyB_2n8HoOBJHliJ9Q4LvY1jl78F72mWb3M',
+  authDomain: 'final-exam-noel-chan.firebaseapp.com',
+  projectId: 'final-exam-noel-chan',
+  storageBucket: 'final-exam-noel-chan.firebasestorage.app',
+  messagingSenderId: '11518694577',
+  appId: '1:11518694577:web:a05de3dd0845cda052be90',
+  measurementId: 'G-WMHBNM598J',
+};
+
+const overlay = document.querySelector('.auth-overlay');
+const form = document.querySelector('#auth-form');
+const tabs = [...document.querySelectorAll('.auth-tab')];
+const title = document.querySelector('#auth-title');
+const submit = document.querySelector('.submit-auth');
+const nameField = document.querySelector('.name-field');
+const password = document.querySelector('input[name="password"]');
+const message = document.querySelector('.form-message');
+const loginButton = document.querySelector('.nav-login');
+const googleButton = document.querySelector('.social-button');
+let mode = 'login';
+let auth = null;
+let currentUser = null;
+
+const hasFirebaseConfig = ['apiKey', 'authDomain', 'projectId', 'appId']
+  .every(key => typeof firebaseConfig[key] === 'string' && firebaseConfig[key].trim());
+
+function setMode(nextMode) {
+  mode = nextMode;
+  const signup = mode === 'signup';
+  tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode));
+  title.innerHTML = signup ? 'Join the <span>expedition.</span>' : 'Welcome <span>aboard.</span>';
+  document.querySelector('.auth-intro').textContent = signup
+    ? 'Create your account and find your place among the stars.'
+    : 'Your universe is waiting. Sign in to continue your journey.';
+  nameField.classList.toggle('hidden', !signup);
+  nameField.querySelector('input').required = signup;
+  password.autocomplete = signup ? 'new-password' : 'current-password';
+  document.querySelector('.forgot').hidden = signup;
+  submit.innerHTML = signup ? 'Create account <span>→</span>' : 'Log in <span>→</span>';
+  message.textContent = '';
+}
+
+function openAuth(nextMode = 'login') {
+  setMode(nextMode);
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  setTimeout(() => (nextMode === 'signup' ? nameField.querySelector('input') : document.querySelector('input[name="email"]')).focus(), 60);
+}
+
+function closeAuth() {
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+}
+
+function firebaseError(error) {
+  const messages = {
+    'auth/invalid-email': 'Enter a valid email address.',
+    'auth/user-disabled': 'This account has been disabled. Contact support for help.',
+    'auth/user-not-found': 'No account was found for that email.',
+    'auth/wrong-password': 'That password does not match this account.',
+    'auth/invalid-credential': 'The email or password is incorrect.',
+    'auth/email-already-in-use': 'An account already exists for that email. Try logging in.',
+    'auth/weak-password': 'Choose a stronger password with at least 8 characters.',
+    'auth/popup-closed-by-user': 'The Google sign-in window was closed before finishing.',
+    'auth/popup-blocked': 'Your browser blocked the sign-in window. Allow popups and try again.',
+    'auth/unauthorized-domain': 'This site’s domain is not allowed in Firebase Authentication settings.',
+    'auth/network-request-failed': 'Could not reach Firebase. Check your connection and try again.',
+    'auth/operation-not-allowed': 'This sign-in method is not enabled for the Firebase project yet.',
+  };
+  return messages[error.code] || 'Firebase could not complete that request. Please try again.';
+}
+
+function requireFirebase() {
+  if (auth) return true;
+  if (!hasFirebaseConfig) {
+    message.textContent = 'Add this project’s Firebase Web app config to main.js to enable sign in.';
+    return false;
+  }
+  try {
+    auth = getAuth(initializeApp(firebaseConfig));
+    onAuthStateChanged(auth, user => {
+      currentUser = user;
+      if (user) {
+        loginButton.textContent = `Log out · ${user.displayName || user.email}`;
+        loginButton.setAttribute('aria-label', `Log out ${user.displayName || user.email}`);
+      } else {
+        loginButton.innerHTML = 'Log in <span>↗</span>';
+        loginButton.setAttribute('aria-label', 'Log in');
+      }
+    });
+    return true;
+  } catch (error) {
+    message.textContent = 'Firebase setup could not be loaded. Check the config in main.js.';
+    return false;
+  }
+}
+
+function showSuccess(text) {
+  message.textContent = text;
+  setTimeout(closeAuth, 1100);
+}
+
+document.querySelectorAll('[data-auth]').forEach(button => button.addEventListener('click', event => {
+  event.preventDefault();
+  openAuth(button.dataset.auth);
+}));
+tabs.forEach(tab => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
+document.querySelector('.close-auth').addEventListener('click', closeAuth);
+overlay.addEventListener('click', event => { if (event.target === overlay) closeAuth(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && overlay.classList.contains('open')) closeAuth(); });
+
+document.querySelector('.show-password').addEventListener('click', event => {
+  const button = event.currentTarget;
+  const revealing = password.type === 'password';
+  password.type = revealing ? 'text' : 'password';
+  button.textContent = revealing ? 'Hide' : 'Show';
+});
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!form.reportValidity() || !requireFirebase()) return;
+  submit.disabled = true;
+  message.textContent = 'Connecting to mission control…';
+  const data = new FormData(form);
+  const email = String(data.get('email')).trim();
+  const pass = String(data.get('password'));
+  try {
+    if (mode === 'signup') {
+      const credential = await createUserWithEmailAndPassword(auth, email, pass);
+      const displayName = String(data.get('name')).trim();
+      if (displayName) await updateProfile(credential.user, { displayName });
+      showSuccess('Account created. Welcome to ASTRA!');
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+      showSuccess('You’re signed in. Welcome back to ASTRA!');
+    }
+    form.reset();
+  } catch (error) {
+    message.textContent = firebaseError(error);
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+document.querySelector('.forgot').addEventListener('click', async event => {
+  event.preventDefault();
+  const email = String(new FormData(form).get('email') || '').trim();
+  if (!email) {
+    message.textContent = 'Enter your email address first, then choose Forgot password.';
+    document.querySelector('input[name="email"]').focus();
+    return;
+  }
+  if (!requireFirebase()) return;
+  try {
+    await sendPasswordResetEmail(auth, email);
+    message.textContent = 'Password reset instructions are on their way.';
+  } catch (error) {
+    message.textContent = firebaseError(error);
+  }
+});
+
+googleButton.addEventListener('click', async () => {
+  if (!requireFirebase()) return;
+  googleButton.disabled = true;
+  message.textContent = 'Opening Google sign in…';
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+    showSuccess('You’re signed in with Google. Welcome to ASTRA!');
+  } catch (error) {
+    message.textContent = firebaseError(error);
+  } finally {
+    googleButton.disabled = false;
+  }
+});
+
+loginButton.addEventListener('click', async () => {
+  if (currentUser && auth) {
+    try {
+      await signOut(auth);
+    } catch {
+      openAuth('login');
+      message.textContent = 'Could not sign out. Please try again.';
+    }
+    return;
+  }
+  openAuth('login');
+});
+
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav-links');
+menuButton.addEventListener('click', () => {
+  const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!expanded));
+  nav.classList.toggle('open', !expanded);
+});
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+}));
+
+// Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyB_2n8HoOBJHliJ9Q4LvY1jl78F72mWb3M",
+    authDomain: "final-exam-noel-chan.firebaseapp.com",
+    projectId: "final-exam-noel-chan",
+    storageBucket: "final-exam-noel-chan.firebasestorage.app",
+    messagingSenderId: "11518694577",
+    appId: "1:11518694577:web:a05de3dd0845cda052be90",
+    measurementId: "G-WMHBNM598J"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
